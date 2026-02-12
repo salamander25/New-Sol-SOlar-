@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Robotics & Automation | Sol Solar Solutions LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Robotics and automation for solar O&M, logistics, and industrial sites with OT/IT integration and ROI-first delivery." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg: #04060f;
+      --bg-soft: #0a1020;
+      --panel: #111a32;
+      --card-bg: #10182f;
+      --accent: #0ed0a3;
+      --accent-amber: #f5c06b;
+      --text-main: #f6f8ff;
+      --text-muted: #a5b2c9;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --max-width: 1140px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 18% 10%, #0f1e38 0, #05070f 45%, #02030a 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.01em;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+
+    header { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px); background: linear-gradient(to bottom, rgba(5, 8, 22, 0.9), rgba(5, 8, 22, 0.72), transparent); border-bottom: 1px solid var(--border-subtle); }
+
+    .nav { max-width: var(--max-width); margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.9rem; }
+    .brand-mark { width: 30px; height: 30px; border-radius: 999px; background: radial-gradient(circle at 30% 30%, #f5c06b, #0ed0a3 55%, #050816 92%); box-shadow: 0 0 28px rgba(14, 208, 163, 0.7); }
+    .nav-links { display: flex; gap: 1.4rem; font-size: 0.92rem; color: var(--text-muted); }
+    .nav-links a { position: relative; padding-bottom: 0.15rem; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-amber)); border-radius: 999px; transition: width var(--transition-fast); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta { display: none; }
+
+    main { flex: 1; }
+    .section { max-width: var(--max-width); margin: 0 auto; padding: 2.8rem 1.25rem; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 2.4rem; padding-top: 3rem; padding-bottom: 1.6rem; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.22rem 0.7rem; border-radius: 999px; background: rgba(14, 208, 163, 0.08); border: 1px solid rgba(14, 208, 163, 0.35); color: var(--accent); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 1rem; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 14px rgba(14, 208, 163, 0.9); }
+    .hero h1 { font-size: clamp(2.4rem, 3.4vw + 1rem, 3.2rem); line-height: 1.06; margin: 0 0 1rem; letter-spacing: -0.015em; }
+    .hero-sub { font-size: 1rem; color: var(--text-muted); max-width: 34rem; line-height: 1.6; margin-bottom: 1.9rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.75rem 1.35rem; font-size: 0.92rem; border-radius: 999px; border: 1px solid transparent; cursor: pointer; background: none; color: inherit; transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast); text-decoration: none; gap: 0.45rem; font-weight: 600; letter-spacing: 0.01em; }
+    .btn-primary { background: linear-gradient(120deg, #0aa67e, var(--accent), var(--accent-amber)); color: #050816; box-shadow: 0 12px 32px rgba(10, 166, 126, 0.55); border-color: transparent; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 42px rgba(10, 166, 126, 0.7); }
+    .btn-ghost { border-color: var(--border-subtle); background: rgba(5, 8, 22, 0.75); color: var(--text-muted); }
+    .btn-ghost:hover { background: rgba(14, 19, 46, 0.9); border-color: rgba(94, 242, 255, 0.35); color: var(--text-main); }
+
+    .hero-panel { border-radius: var(--radius-lg); border: 1px solid var(--border-subtle); background: radial-gradient(circle at 20% 0%, rgba(14, 208, 163, 0.12), transparent 42%), linear-gradient(145deg, #0c1224, #0b1424 40%, #070d1a); padding: 1.2rem 1.25rem; box-shadow: var(--shadow-soft); display: grid; gap: 0.8rem; }
+    .card { border-radius: var(--radius-md); padding: 0.95rem; background: rgba(8, 12, 31, 0.95); border: 1px solid var(--border-subtle); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; gap: 0.35rem; }
+    .card-title { font-weight: 700; }
+    .card-body { color: var(--text-muted); font-size: 0.9rem; line-height: 1.55; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1.6rem; }
+    .section-heading h2 { margin: 0; font-size: 1.4rem; }
+    .section-heading p { margin: 0; font-size: 0.95rem; color: var(--text-muted); max-width: 30rem; line-height: 1.55; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .stat-card { border-radius: var(--radius-md); padding: 1rem; background: rgba(8, 12, 31, 0.95); border: 1px solid var(--border-subtle); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35); }
+    .stat-number { font-size: 1.6rem; font-weight: 800; }
+    .stat-caption { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+    .chip { padding: 0.28rem 0.65rem; border-radius: 999px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted); width: fit-content; }
+
+    .process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.2rem; }
+    .process-card { border-radius: var(--radius-md); padding: 0.95rem; border: 1px solid var(--border-subtle); background: rgba(5, 8, 22, 0.9); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3); }
+    .process-step { font-weight: 700; color: var(--accent); margin-bottom: 0.35rem; }
+    .process-body { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; }
+
+    form { border-radius: var(--radius-md); padding: 1.1rem 1rem; background: rgba(8, 12, 31, 0.95); border: 1px solid var(--border-subtle); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45); display: grid; gap: 0.75rem; }
+    .field { display: grid; gap: 0.28rem; font-size: 0.84rem; }
+    label { color: var(--text-muted); }
+    input, select, textarea { font: inherit; padding: 0.55rem 0.65rem; border-radius: 10px; border: 1px solid var(--border-subtle); background: rgba(5, 8, 22, 0.95); color: var(--text-main); outline: none; transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast); resize: vertical; min-height: 38px; }
+    input:focus, select:focus, textarea:focus { border-color: rgba(94, 242, 255, 0.6); box-shadow: 0 0 0 1px rgba(94, 242, 255, 0.35); background: rgba(5, 8, 22, 1); }
+    textarea { min-height: 120px; }
+    .form-footnote { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+    .cta-bar { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1rem; }
+
+    footer { border-top: 1px solid var(--border-subtle); padding: 1.1rem 1.25rem 1.9rem; font-size: 0.8rem; color: var(--text-muted); }
+    .footer-inner { max-width: var(--max-width); margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .footer-social { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .social-btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid var(--border-subtle); background: rgba(8, 12, 31, 0.6); color: var(--text-main); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.01em; transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast); }
+    .social-btn:hover { background: rgba(14, 19, 46, 0.9); border-color: rgba(14, 208, 163, 0.35); color: #ffffff; }
+    .social-icon { width: 20px; height: 20px; border-radius: 6px; background: rgba(255, 255, 255, 0.08); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.7rem; }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .cards-grid, .process { grid-template-columns: minmax(0, 1fr); }
+      .section { padding-inline: 1rem; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .nav-cta { display: inline-flex; }
+      .section { padding-block: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav class="nav">
+        <a href="index.html#top" class="nav-brand">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <span>Sol Solar Solutions LLC</span>
+        </a>
+        <div class="nav-links">
+          <a href="index.html#solutions">Solutions</a>
+          <a href="index.html#initiative">Data Centers</a>
+          <a href="index.html#automation">Automation</a>
+          <a href="index.html#robotics">Robotics</a>
+          <a href="residential.html">Residential</a>
+          <a href="media.html">Media</a>
+          <a href="careers.html">Careers</a>
+          <a href="index.html#contact">Contact</a>
+        </div>
+        <a href="#quote" class="btn btn-primary nav-cta">Request a robotics plan</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero" id="top">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Robotics and automation
+          </div>
+          <h1>Deploy robotics with clear ROI and controls integration.</h1>
+          <p class="hero-sub">
+            We design and deploy robotics (including Pudu) for solar O&M, logistics, and industrial sites. Integration-first with safety cases, OT/IT alignment, and quantified payback.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#quote">Request a robotics plan</a>
+            <a class="btn btn-ghost" href="#plays">See capabilities</a>
+            <a class="btn btn-ghost" href="https://wa.me/19495915731?text=Hi%20Sol%20Solar%20Solutions%2C%20share%20your%20robotics%20offer" target="_blank" rel="noopener">WhatsApp now</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="card">
+            <div class="card-title">Where we deploy</div>
+            <div class="card-body">Solar O&M routes, warehouses, logistics hubs, industrial floors, data center campuses, and hospitality using Pudu platforms with custom integration.</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Integration first</div>
+            <div class="card-body">Safety plans, network checks, PLC/SCADA hooks, fleet monitoring, and training so robotics stays aligned with your operations.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="roi">
+        <div class="section-heading">
+          <div><h2>Outcomes we deliver.</h2></div>
+          <p>Quantified payback, uptime, and safety so you can scale robotics from a pilot to a fleet.</p>
+        </div>
+        <div class="grid-3">
+          <div class="stat-card">
+            <div class="stat-number">20-40% labor offset</div>
+            <div class="stat-caption">Targeted routes and tasks automated with monitoring and alerting.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">8-18 month payback</div>
+            <div class="stat-caption">Pilot first, then scale to additional sites once ROI is proven.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">OT/IT ready</div>
+            <div class="stat-caption">PLC/SCADA, data logging, and API integrations built in from day one.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="plays">
+        <div class="section-heading">
+          <div><h2>Robotics plays we run.</h2></div>
+          <p>Field, warehouse, and controls engineering wrapped in one governed delivery motion.</p>
+        </div>
+        <div class="cards-grid">
+          <div class="card">
+            <div class="card-title">Solar and field O&M robotics</div>
+            <div class="card-body">Autonomous inspection, vegetation, and cleaning with route design, safety checks, and reporting for PV and BESS sites.</div>
+            <span class="chip">PV/BESS O&M</span>
+          </div>
+          <div class="card">
+            <div class="card-title">Warehouse and campus AMRs</div>
+            <div class="card-body">Material movement, parts delivery, and worker assist using Pudu and AMR platforms with traffic and network planning.</div>
+            <span class="chip">Logistics and industrial</span>
+          </div>
+          <div class="card">
+            <div class="card-title">Controls, SCADA, and data</div>
+            <div class="card-body">PLC/SCADA integration, API hooks, alerts, and dashboards so robotics stays compliant with your OT/IT standards.</div>
+            <span class="chip">Integration-first</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="section-heading">
+          <div><h2>How we deliver.</h2></div>
+          <p>Discovery to scale with governance, training, and support built in.</p>
+        </div>
+        <div class="process">
+          <div class="process-card">
+            <div class="process-step">01 — Discovery & ROI</div>
+            <div class="process-body">Site walk, safety and network review, route/task mapping, and quantified payback with KPIs.</div>
+          </div>
+          <div class="process-card">
+            <div class="process-step">02 — Integration & prep</div>
+            <div class="process-body">PLC/SCADA and API hooks, fleet monitoring, signage, training plan, and change management.</div>
+          </div>
+          <div class="process-card">
+            <div class="process-step">03 — Pilot & scale</div>
+            <div class="process-body">Field deployment, training, acceptance testing, then replication to additional sites with shared runbooks.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="quote">
+        <div class="section-heading">
+          <div><h2>Request a robotics plan.</h2></div>
+          <p>Share your sites, tasks, and timeline. We will reply with a scoped pilot and projected payback window.</p>
+        </div>
+        <form>
+          <div class="field">
+            <label for="name">Name*</label>
+            <input id="name" name="name" type="text" placeholder="Jane Doe" required />
+          </div>
+          <div class="field">
+            <label for="company">Company*</label>
+            <input id="company" name="company" type="text" placeholder="Your company" required />
+          </div>
+          <div class="field">
+            <label for="email">Work email*</label>
+            <input id="email" name="email" type="email" placeholder="you@company.com" required />
+          </div>
+          <div class="field">
+            <label for="site">Site type*</label>
+            <select id="site" name="site" required>
+              <option value="">Select an option</option>
+              <option>Solar or BESS site</option>
+              <option>Warehouse or logistics campus</option>
+              <option>Industrial or manufacturing floor</option>
+              <option>Hospitality / service</option>
+              <option>Multi-site / other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeline">Target go-live</label>
+            <input id="timeline" name="timeline" type="text" placeholder="e.g., Pilot in Q2, scale in Q3" />
+          </div>
+          <div class="field">
+            <label for="details">What do you want to automate?</label>
+            <textarea id="details" name="details" placeholder="Routes or tasks to automate, number of sites, constraints, and success metrics."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Submit request</button>
+          <div class="form-footnote">
+            Prefer a quick chat? <a href="https://wa.me/19495915731?text=Hi%20Sol%20Solar%20Solutions%2C%20share%20your%20robotics%20offer" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Message us on WhatsApp</a>.
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>c <span id="year"></span> Sol Solar Solutions LLC. All rights reserved.</div>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.linkedin.com/in/solsolarsolutionsllc" target="_blank" rel="noopener">
+            <span class="social-icon">in</span> LinkedIn
+          </a>
+          <a class="social-btn" href="https://www.youtube.com/@SolSolarSolutionsLLC" target="_blank" rel="noopener">
+            <span class="social-icon">YT</span> YouTube
+          </a>
+          <a class="social-btn" href="https://www.facebook.com/salvador.castillo" target="_blank" rel="noopener">
+            <span class="social-icon">f</span> Facebook
+          </a>
+          <a class="social-btn" href="https://www.instagram.com/solsolarsolutions21" target="_blank" rel="noopener">
+            <span class="social-icon">ig</span> Instagram
+          </a>
+          <a class="social-btn" href="mailto:solsolarsolutions@icloud.com">
+            <span class="social-icon">@</span> Email
+          </a>
+          <a class="social-btn" href="https://wa.me/19495915731?text=Hi%20Sol%20Solar%20Solutions%2C%20I%27d%20like%20to%20connect" target="_blank" rel="noopener">
+            <span class="social-icon">WA</span> WhatsApp
+          </a>
+        </div>
+        <div>Solar | Storage | Data Centers | Automation & Controls | Robotics</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
